@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>貴州山水九日遊 - 馬嶺河峽谷</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a2a3a;
+            --accent: #16a085; /* 換成適合馬嶺河山水的優雅翡翠綠 */
+            --gold: #d4af37;
+            --light-gold: #f4e4bc;
+            --bg-paper: #fdfcf0; /* 沿用您最喜歡的復古紙張色背景 */
+            --shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: var(--bg-paper);
+            color: #333; line-height: 1.9;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        .container { width: 90%; max-width: 800px; margin: 0 auto; }
+
+        section { padding: 40px 0; border-bottom: 1px solid rgba(0,0,0,0.05); }
+
+        /* 頂部大標題樣式（完全複製阿里山架構） */
+        header {
+            text-align: center;
+            padding: 50px 0 20px 0;
+            border-bottom: 2px solid #eaeaea;
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        h1 {
+            font-family: 'Noto Serif TC';
+            color: var(--primary);
+            font-size: 1.8rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+            padding: 0 20px;
+        }
+
+        .meta-info {
+            color: #7f8c8d;
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+        }
+
+        .tags {
+            margin-top: 10px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #eef2f5;
+            color: #5a6b7c;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            margin: 2px;
+        }
+
+        h2 { 
+            font-family: 'Noto Serif TC'; font-size: 1.8rem; color: var(--accent); 
+            text-align: center; margin-bottom: 25px; font-weight: 900;
+        }
+
+        h3 { 
+            font-family: 'Noto Serif TC'; font-size: 1.4rem; color: var(--primary); 
+            margin-top: 20px; font-weight: 700; text-align: center;
+        }
+
+        /* 詩詞/金句樣式 */
+        .poem-text {
+            font-family: 'Noto Serif TC'; font-size: 1.5rem; color: var(--primary);
+            border-top: 2px solid var(--gold); border-bottom: 2px solid var(--gold);
+            padding: 20px 0; text-align: center; display: block; margin-bottom: 30px; font-weight: 700;
+        }
+
+        /* 阿里山精緻金色區塊樣式 */
+        .highlight-box {
+            background: var(--light-gold); padding: 25px; border-radius: 15px; 
+            border: 1px solid var(--gold); border-left: 5px solid var(--gold); 
+            text-align: justify; margin-bottom: 20px;
+        }
+
+        /* LINE 對話框樣式（與提示框做視覺區隔） */
+        .chat-box {
+            background-color: #f2f6f9;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 25px 0;
+            border-left: 4px solid #34495e;
+        }
+        .chat-title {
+            font-weight: bold;
+            color: #34495e;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .chat-line {
+            margin-bottom: 10px;
+        }
+        .author { font-weight: bold; color: #2980b9; }
+        .friend { font-weight: bold; color: #e67e22; }
+
+        /* 相簿網格系統：手機一排一張、電腦一排兩張 */
+        .gallery { 
+            display: grid; grid-template-columns: 1fr; gap: 20px; margin-top: 20px; 
+        }
+        @media (min-width: 768px) {
+            .gallery { grid-template-columns: 1fr 1fr; }
+        }
+
+        .gallery-item { border-radius: 8px; overflow: hidden; box-shadow: var(--shadow); background: #fff; }
+        .gallery-item img { width: 100%; height: auto; display: block; }
+        
+        .single-img { width: 100%; max-width: 600px; display: block; margin: 0 auto 20px auto; border-radius: 10px; box-shadow: var(--shadow); }
+
+        .desc-text {
+            font-size: 1.1rem; text-align: justify; margin-bottom: 20px; color: #333;
+        }
+
+        /* 阿里山標準影音卡片與紅色播放按鈕 */
+        .video-card {
+            background: white; border-radius: 15px; padding: 25px; 
+            box-shadow: var(--shadow); margin-bottom: 30px; text-align: center;
+        }
+        .play-button {
+            display: block; background: #c0392b; color: white; border: none; padding: 12px 30px;
+            border-radius: 50px; font-weight: bold; margin-top: 15px; width: 85%; margin-left: auto; margin-right: auto;
+            cursor: pointer; font-size: 1.1rem; text-decoration: none; text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15); transition: background 0.2s;
+        }
+        .play-button:hover { background: #a62c21; }
+
+        ul.info-list {
+            padding-left: 20px;
+        }
+        ul.info-list li {
+            margin-bottom: 10px;
+            text-align: justify;
+        }
+
+        footer { background: #eee; color: #666; padding: 40px 20px; text-align: center; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>【貴州山水九日遊】 驚心動魄馬嶺河！無緣谷底卻巧遇苗家端午慶典</h1>
+        <div class="meta-info"> 2026年6月19日 &nbsp;|&nbsp; 貴州省興義市馬嶺河峽谷</div>
+        <div class="tags">
+            <span class="tag">#貴州旅遊</span>
+            <span class="tag">#馬嶺河峽谷</span>
+            <span class="tag">#地球上最美麗的疤痕</span>
+            <span class="tag">#盛世苗家</span>
+            <span class="tag">#端午安康</span>
+        </div>
+    </header>
+
+    <section id="section1">
+        <div class="container">
+            <div class="poem-text">萬馬奔騰 驚看地縫飛瀑流<br>盛世苗家 巧遇端午作粽香</div>
+            <h2>🌊 探尋：「地球上最美麗的疤痕」</h2>
+            <p class="desc-text">清晨，天空飄著細雨，我們懷著朝聖的心情前往位於貴州興義市的<strong>馬嶺河峽谷</strong>。</p>
+            <p class="desc-text">在出發前的功課裡，這條因地殼運動而形成的巨型喀斯特地縫，早就在文字裡震撼了我無數次。它被譽為<strong>「地球上最美麗的疤痕」</strong>。整個峽谷集雄、楚、險、秀於一體，全長約70多公里，深達200—400公尺。想像中，那是兩岸峭壁對峙、谷底河水奔騰的蠻荒與壯美。</p>
+            <p class="desc-text">然而，大自然總有它自己的脾氣。當我們抵達景區時，連日的大雨讓馬嶺河的水位暴漲，滾滾黃水無情地淹沒了原本供遊客步行的谷底棧道。站在景區入口，我無奈地在群組裡跟朋友們傳了訊息，記錄下這份與谷底擦肩而過的遺憾：</p>
+
+            <div class="chat-box">
+                <div class="chat-title">💬 LINE 群組即時分享</div>
+                <div class="chat-line"><span class="author">我：</span>「很遺憾！因大雨水位暴漲，淹没步道以致景區封閉，只得在橋上觀賞拍照。」</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="section2">
+        <div class="container">
+            <h2>峽谷壯麗風光珍藏</h2>
+            <p class="desc-text">雖然無法親自步入地縫深處成了一種遺憾，但從高處鳥瞰，滿眼依然是令人屏息的壯麗大作。</p>
+            <div class="gallery">
+                <div class="gallery-item"><img src="1.jpg"></div>
+                <div class="gallery-item"><img src="2.jpg"></div>
+                <div class="gallery-item"><img src="3.jpg"></div>
+                <div class="gallery-item"><img src="4.jpg"></div>
+                <div class="gallery-item"><img src="5.jpg"></div>
+                <div class="gallery-item"><img src="6.jpg"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="section3">
+        <div class="container">
+            <h2>🌉 橋上的震撼：萬馬奔騰的群瀑飛流與百里畫廊</h2>
+            <p class="desc-text">正因為這場暴雨，反而催生了最震撼的<strong>「群瀑飛流」</strong>。在馬嶺河僅約1.7公里的核心路段內，就聚集了十餘條高逾百公尺的壁掛瀑布。此時此刻，它們全數全開，如萬馬奔騰般從峭壁頂端轟鳴而下，撞擊在谷底，激起漫天瀰漫的水霧，氣勢磅礴！</p>
+            <p class="desc-text">不僅如此，峽谷兩壁孕育著規模宏大的鈣華壁掛（石幔）。千百年間，富含碳酸鈣的地下水在岩壁上沉澱，形成了大片翠綠、金黃、灰白的天然壁畫。此時在風雨氤氳中，這座巨大的立體國畫長廊——<strong>「百里畫廊」</strong>，顯得更為古老而神祕。</p>
+
+            <div class="chat-box">
+                <div class="chat-title">💬 LINE 群組即時分享</div>
+                <div class="chat-line"><span class="friend">友人：</span>「一連串的峽谷飛瀑。」</div>
+                <div class="chat-line"><span class="author">我：</span></div>
+                <img src="7.jpg" class="single-img" style="width:60%; margin: 10px 0;">
+                <div class="chat-line"><span class="friend">友人：</span>「壯」</div>
+            </div>
+
+            <!-- 🎥 影片 1：完全比照阿里山格式，另開新分頁播放，根除錯誤 153 -->
+            <div class="video-card">
+                <h3>第一部：峽谷飛瀑萬馬奔騰</h3>
+                <p class="desc-text">實地紀錄大雨鎖谷期間，馬嶺河峽谷核心路段內，十餘條百米瀑布全數全開、轟鳴而下的磅礴奇景。</p>
+                <a href="https://www.youtube.com/watch?v=X78BjOHDNx8" target="_blank" class="play-button">📺 前往 YouTube 觀看影片</a>
+            </div>
+            <p class="desc-text" style="text-align: center; color: #7f8c8d; font-size: 0.9rem; margin-top: -15px;">(點擊按鈕將開啟 YouTube 官方頻道順暢播放)</p>
+        </div>
+    </section>
+
+    <section id="section4">
+        <div class="container">
+            <h2>🍃 因禍得福：盛世苗家的手作溫度與端午安康</h2>
+            <p class="desc-text">旅途的迷人之處就在於，當大自然為你關上一扇門，在地的溫暖人情總會為你打開另一扇窗。從橋上下來後，我們走進了景區內的苗族聚落。</p>
+
+            <div class="chat-box">
+                <div class="chat-title">💬 LINE 群組即時分享</div>
+                <div class="chat-line"><span class="author">我：</span>「昨逢端午佳節，馬嶺河峽谷景區的苗家邀包粽及打麻糬。」</div>
+            </div>
+
+            <p class="desc-text">空氣中飄散著粽葉的清香與糯米的甜味。這場意外的民俗體驗，成了此行最溫柔的收穫。這些熱情的苗族姑娘們身穿銀飾閃爍的黑底傳統盛裝，頭戴大紅花，笑靨如花。她們在院落的木桌前，熟練地整理著剛採摘下來、翠綠欲滴的粽葉。我們也忍不住捲起袖子加入其中，跟著她們一折、一填、一綁，細計感受著苗家傳統節慶的溫度。</p>
+            <p class="desc-text">走進這座有著池塘小橋、宛如國畫庭園的「盛世苗家」四合院，風雨似乎都被隔絕在外。接著，院子裡響起了歡快的樂音與吆喝聲。大家圍成一圈，開始了熱鬧的打麻糬（打糍粑）活動。沉重的木杵在大家齊心協力下一上一下地擣著石臼裡的糯米，身著盛裝的苗家姑娘們在一旁拍手歡笑，甚至親自幫忙使勁，咚咚的木杵聲是當天最快樂的交響樂。</p>
+
+            <div class="chat-box">
+                <div class="chat-title">💬 LINE 群組即時分享</div>
+                <div class="chat-line"><span class="friend">友人：</span>「還不錯，景區內的人員，不是老嫗。可能還是新開發的景點。此區，何時開始開放的？」</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="section5">
+        <div class="container">
+            <h2>盛世苗家民俗活動紀實</h2>
+            <div class="gallery">
+                <div class="gallery-item"><img src="8.jpg"></div>
+                <div class="gallery-item"><img src="9.jpg"></div>
+                <div class="gallery-item"><img src="10.jpg"></div>
+                <div class="gallery-item"><img src="11.jpg"></div>
+                <div class="gallery-item"><img src="12.jpg"></div>
+                <div class="gallery-item"><img src="13.jpg"></div>
+            </div>
+
+            <br><br>
+            <!-- 🎥 影片 2：完全比照阿里山格式，另開新分頁播放，根除錯誤 153 -->
+            <div class="video-card">
+                <h3>第二部：盛世苗家手作與民俗體驗</h3>
+                <p class="desc-text">珍貴動態紀錄：走入四合院與身著盛裝的苗家姑娘一同包端午粽、齊心協力歡樂打麻糬的在地人情溫度。</p>
+                <a href="https://www.youtube.com/watch?v=0gKt_1gkTG4" target="_blank" class="play-button">📺 前往 YouTube 觀看影片</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="section6" style="background-color: #f4f1e6;">
+        <div class="container">
+            <h2>🗺️ 筆記：關於馬嶺河的歲月流轉</h2>
+            <div class="highlight-box">
+                看著朋友的疑問，我坐在避雨的長椅上，一邊回味著剛打好、熱騰騰的麻糬，一邊在手機上敲下了這段關於馬嶺河的歷史。其實，這裡並非新開發的景點，它的美，已經默默在時光裡沉澱了三十多年：<br><br>
+                <ul class="info-list">
+                    <li><strong>1993年（初具景區雛形）：</strong> 成立了馬嶺河「五環漂流公司」，率先開啟了大西南的峽谷漂流觀光，馬嶺河峽谷正式作為旅遊景點對外開放。</li>
+                    <li><strong>1994年1月10日（正式確立國家級景區地位）：</strong> 經國務院審批公佈，馬嶺河峽谷被批准為第三批國家重點風景名勝區，標誌著其作為國家級景區的正式誕生與規範化發展。</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="section7">
+        <div class="container">
+            <h2>✍️ 2026.06.19 暮色隨筆</h2>
+            <p class="desc-text">在準備離開馬嶺河時，回望那條隱沒在煙雨中的巨大地縫，心裡滿是繾綣。沒能走完谷底棧道是遺憾嗎？或許吧。但如果不是這場大雨，我們又怎能見證群瀑如萬馬奔騰的極致狂野？又怎會有時間停下腳步，在盛世苗家的屋簷下，與一群年輕活潑的苗族阿妹一起綁粽子、打糍粑，度過一個如此難忘的端午佳節？</p>
+            <p class="desc-text" style="font-weight: bold; text-align: center; color: var(--primary);">遺憾是旅途的調味料，而人情，則是讓回憶永不褪色的防腐劑。馬嶺河，我們終會再見。</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>貴州山水九日旅遊記<br>馬嶺河峽谷特輯 &copy; 2026 Powered by GitHub Pages</p>
+    </footer>
+
+</body>
+</html>
